@@ -1,8 +1,10 @@
 .venv/
 __pycache__/
 .env
-data/indexes/
+data/indexes/*
+!data/indexes/.gitkeep
 data/docs/*
 !data/docs/.gitkeep
 *.pyc
 .pytest_cache/
+.DS_Store

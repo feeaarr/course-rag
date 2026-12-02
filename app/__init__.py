@@ -1,0 +1,1 @@
+"""Course RAG application package."""
