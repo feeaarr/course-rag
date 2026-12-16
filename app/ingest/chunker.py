@@ -1,70 +1,70 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
-from typing import List
+from typing import Any
 
-from app.config import (
-    CHUNK_MIN_CHARS,
-    CHUNK_MAX_CHARS,
-    CHUNK_OVERLAP,
-    CHUNK_MIN_FRAGMENT,
-)
+from app.config import CHUNK_MAX_CHARS, CHUNK_MIN_CHARS, CHUNK_OVERLAP
 
-@dataclass
-class Paragraph:
-    text: str
-    page: int
+_BOUNDARY_CHARS = set("。！？.!?\n")
 
 
-@dataclass
-class Section:
-    title: str
-    level: int = 0
-    paragraphs: List[Paragraph] = field(default_factory=list)
+def _split_text(text: str) -> list[str]:
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text) <= CHUNK_MAX_CHARS:
+        return [text]
 
+    boundaries = [
+        index + 1
+        for index, char in enumerate(text)
+        if char in _BOUNDARY_CHARS
+    ]
+    chunks: list[str] = []
+    start = 0
 
-@dataclass
-class Chunk:
-    chunk_id: str
-    doc_id: str
-    source: str
-    page_start: int
-    page_end: int
-    section: str
-    text: str
-
-_HEADING_PATTERNS = [
-    re.compile(r"^第[一二三四五六七八九十百零]+[章节课]\s*\S*"),
-    re.compile(r"^\d+(\.\d+)*\s+\S+"),
-    re.compile(r"^(Chapter|Section|Part)\s+\d+", re.IGNORECASE),
-]
-
-
-def is_heading(line:str) ->bool:
-    line = line.strip()
-    if not line or len(line) > 80:
-        return False
-    if line.endswith(("。", "！", "？", ".", "!", "?")):
-        return False
-    return any(p.match(line) for p in _HEADING_PATTERNS)
-
-def _heading_level(line:str) ->int:
-    m = re.match(r"^(\d+(?:\.\d+)*)", line.strip())
-    if m:
-        return m.group(1).count(".") + 1
-    return 1
-
-def split_into_sections(paragraphs:List[Paragraph]) ->List[Section]:
-    sections:List[Section] =[]
-    current =Section(title="前沿"，level=0)
-    for p in paragraphs:
-        if is_heading(p.text):
-            if current.paragraphs:
-                sections.append(current)
-                current =Section(title=p.text.strip(), level=_heading_level(p.text))
+    while start < len(text):
+        limit = start + CHUNK_MAX_CHARS
+        if limit >= len(text):
+            end = len(text)
         else:
-            current.paragraphs.append(p)
-    if current.paragraphs:
-        sections.append(current)
-    return sections
+            candidate = max(
+                (
+                    boundary
+                    for boundary in boundaries
+                    if start + CHUNK_MIN_CHARS <= boundary <= limit
+                ),
+                default=None,
+            )
+            end = candidate if candidate is not None else limit
+
+        chunk = text[start:end].strip()
+        if chunk:
+            chunks.append(chunk)
+
+        if end >= len(text):
+            break
+
+        next_start = end - CHUNK_OVERLAP
+        start = next_start if next_start > start else end
+
+    return chunks
+
+
+def chunk_block(block: dict[str, Any]) -> list[dict[str, Any]]:
+    parts = _split_text(block["text"])
+    page = block["page"]
+
+    return [
+        {
+            "chunk_id": f"{block['block_id']}:c{index:03d}",
+            "block_id": block["block_id"],
+            "doc_id": block["doc_id"],
+            "source": block["source"],
+            "title": block["title"],
+            "section": block["section"],
+            "page_start": page,
+            "page_end": page,
+            "chunk_index": index,
+            "text": part,
+        }
+        for index, part in enumerate(parts, start=1)
+    ]
