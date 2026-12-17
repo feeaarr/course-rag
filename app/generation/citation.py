@@ -4,6 +4,8 @@ import re
 from typing import Any
 
 CITATION_RE = re.compile(r"\[(\d+)\]")
+_FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
+_INLINE_CODE_RE = re.compile(r"`[^`]*`")
 
 def extract_citation_indices(answer: str)->list[int]:
     """从回答文本中提取引用编号，去重且保持首次出现顺序。
@@ -16,9 +18,13 @@ def extract_citation_indices(answer: str)->list[int]:
     if not answer:
         return []
 
+    # 代码片段里的 [0] 是数组下标，不是引用编号
+    text = _FENCED_CODE_RE.sub(" ", answer)
+    text = _INLINE_CODE_RE.sub(" ", text)
+
     seen:set[int] =set()
     ordered: list[int] = []
-    for m in CITATION_RE.finditer(answer):
+    for m in CITATION_RE.finditer(text):
         num = int(m.group(1))
         if num not in seen:
             seen.add(num)

@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-17T12:20:56.808180+00:00",
+  "total_questions": 10,
+  "answerable": 8,
+  "unanswerable": 2,
+  "recall_at_5": 0.875,
+  "gold_coverage_at_5": 0.65,
+  "mrr": 0.875,
+  "answerable_refused": [
+    "q002",
+    "q005"
+  ],
+  "unanswerable_refusal_accuracy": 1.0,
+  "hallucinated_on_unanswerable": [],
+  "invalid_citation_questions": [],
+  "llm_errors": []
+}

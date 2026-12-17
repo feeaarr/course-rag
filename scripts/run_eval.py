@@ -23,9 +23,10 @@ from app.generation.citation import (
     validate_citation_ids,
 )
 from app.generation.llm import chat
-from app.generation.prompt import build_messages
+from app.generation.prompt import MAX_EVIDENCE_NUM, build_messages
 from app.retrieval.vector_store import search
 
+REFUSAL_HEAD_CHARS = 80
 TOP_K=5
 REFUSAL_MARKERS = (
     "无法回答",
@@ -59,11 +60,15 @@ def hit_matchse_gold(hit: dict[str,Any],gold:str) ->bool:
             return start==page
         return start <= page <=end
 
-    section = (hit.get("section" or "")).lower()
-    return anchor.lower() in section
+    section = (hit.get("section") or "").strip()
+    if not section:
+        return False
+    leaf = section.split(" > ")[-1].strip().strip("[]*").strip().lower()
+    target = anchor.strip().strip("[]*").strip().lower()
+    return leaf == target
 
 def match_gold(
-    hits:list[dict[str,Any]],
+    hits:list[dict[str,Any]], 
     gold_sources: list[str],
 ) -> tuple[list[dict[str,Any]],list[str],int | None]:
     matched: list[dict[str,Any]] = []
@@ -84,8 +89,11 @@ def match_gold(
 
     return matched, missed ,best_rank
 
+
+
 def is_refusal(answer: str) -> bool:
-    return any(marker in answer for marker in REFUSAL_MARKERS)
+    head = answer.strip()[:REFUSAL_HEAD_CHARS]
+    return any(marker in head for marker in REFUSAL_MARKERS)
 
 def evaluate_one(question:dict[str,Any]) -> dict[str,Any] :
     t0 = time.perf_counter()
@@ -136,7 +144,7 @@ def evaluate_one(question:dict[str,Any]) -> dict[str,Any] :
     try:
         messages = build_messages(question["question"] , hits)
         t_generation = time.perf_counter()
-        answer = chat(build_messages)
+        answer = chat(messages)
         result["generation_ms"] = round((time.perf_counter() - t_generation) * 1000, 1)
     except Exception as exc:
         # LLM 调用异常：记录错误类型与信息，直接返回（后续字段保持占位值）
@@ -144,7 +152,8 @@ def evaluate_one(question:dict[str,Any]) -> dict[str,Any] :
         return result
 
     cited_ids =extract_citation_indices(answer)
-    valid_ids, invalid_ids = validate_citation_ids(cited_ids, n_hits=len(hits))
+    n_evidence = min(len(hits), MAX_EVIDENCE_NUM)
+    valid_ids, invalid_ids = validate_citation_ids(cited_ids, n_hits=n_evidence)
 
     result["answer"] = answer
     result["cited_ids"] = cited_ids
@@ -215,7 +224,7 @@ def summarize(results : list[dict[str,Any]]) -> dict[str,Any]:
 def main() -> int:
     questions = load_questions()
     print(f"评测问题数：{len(questions)}\n")
-    results= list[dict[str,Any]] = []
+    results : list[dict[str,Any]] = []
     for index , question in enumerate(questions,start=1):
         print(
             f"[{index}/{len(questions)}] "
