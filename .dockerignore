@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+.pytest_cache
+**/__pycache__
+*.pyc
+*.pyo
+.DS_Store
+
+data/docs/*
+!data/docs/.gitkeep
+data/indexes/*
+!data/indexes/.gitkeep
+data/eval
+
+docs
