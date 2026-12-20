@@ -32,7 +32,7 @@ def is_refusal(answer: str) -> bool:
 def answer_question(question: str, top_k: int =5)-> dict[str,Any]:
     started =time.perf_counter()
     query_vector=embed_query(question)
-    hits = search(query_vector , topk=top_k)
+    hits = search(query_vector, top_k=top_k)
     if not hits:
         return {
             "answer": REFUSAL_TEXT,
