@@ -90,6 +90,27 @@ def match_gold(
     return matched, missed ,best_rank
 
 
+def match_gold_chunks(
+    hits: list[dict[str, Any]],
+    gold_chunk_ids: list[str],
+) -> tuple[list[dict[str, Any]], list[str], int | None]:
+    matched: list[dict[str, Any]] = []
+    missed: list[str] = []
+    best_rank: int | None = None
+    for gold_chunk_id in gold_chunk_ids:
+        rank = None
+        for index, hit in enumerate(hits, start=1):
+            if hit["chunk_id"] == gold_chunk_id:
+                rank = index
+                break
+        if rank is None:
+            missed.append(gold_chunk_id)
+        else:
+            matched.append({"chunk_id": gold_chunk_id, "rank": rank})
+            if best_rank is None or rank < best_rank:
+                best_rank = rank
+    return matched, missed, best_rank
+
 
 def is_refusal(answer: str) -> bool:
     head = answer.strip()[:REFUSAL_HEAD_CHARS]
@@ -103,6 +124,13 @@ def evaluate_one(question:dict[str,Any]) -> dict[str,Any] :
 
     gold_sources=question.get("gold_sources", [])
     matched , missed ,best_rank = match_gold(hits , gold_sources)
+    gold_chunk_ids = question.get("gold_chunk_ids", [])
+    if question["type"] != "unanswerable" and not gold_chunk_ids:
+        raise ValueError(f"{question['id']} 缺少 gold_chunk_ids")
+    matched_chunks, missed_chunks, chunk_best_rank = match_gold_chunks(
+        hits,
+        gold_chunk_ids,
+    )
 
     # 初始化结果字典，先填入检索相关字段
     result: dict[str, Any] = {
@@ -113,8 +141,18 @@ def evaluate_one(question:dict[str,Any]) -> dict[str,Any] :
         "gold_matched": matched,
         "gold_missed": missed,
         "gold_best_rank": best_rank,
-        # 有 gold 时：是否至少命中一个；无 gold 时为 None
-        "recall_at_k": bool(matched) if gold_sources else None,
+        "gold_chunk_ids": gold_chunk_ids,
+        "gold_chunk_matched": matched_chunks,
+        "gold_chunk_missed": missed_chunks,
+        "gold_chunk_best_rank": chunk_best_rank,
+        # 有 chunk gold 时：是否至少命中一个 / 命中比例；无 gold 时为 None
+        "chunk_hit_at_k": bool(matched_chunks) if gold_chunk_ids else None,
+        "chunk_recall_at_k": round(
+            len(matched_chunks) / len(gold_chunk_ids),
+            4,
+        )
+        if gold_chunk_ids
+        else None,
         # 检索耗时（毫秒）
         "retrieval_ms": round((t_retrieval - t0) * 1000, 1),
         # 记录 top-k 命中的精简信息，便于后续分析
@@ -168,12 +206,12 @@ def summarize(results : list[dict[str,Any]]) -> dict[str,Any]:
     answerable = [r for r in results if r["type"] != "unanswerable"]
     unanswerable = [r for r in results if r["type"] == "unanswerable"]
 
-    total_gold =sum(len(r["gold_sources"])for r in answerable)
-    matched_gold = sum(len(r["gold_matched"]) for r in answerable)
+    total_gold_chunks = sum(len(r["gold_chunk_ids"]) for r in answerable)
+    matched_gold_chunks = sum(len(r["gold_chunk_matched"]) for r in answerable)
     mrr_values = [
-        1.0 / r["gold_best_rank"]
+        1.0 / r["gold_chunk_best_rank"]
         for r in answerable
-        if r["gold_best_rank"]
+        if r["gold_chunk_best_rank"]
     ]
     return {
         # 报告生成时间（UTC ISO 格式）
@@ -181,19 +219,26 @@ def summarize(results : list[dict[str,Any]]) -> dict[str,Any]:
         "total_questions": len(results),
         "answerable": len(answerable),
         "unanswerable": len(unanswerable),
-        # Recall@5：可回答问题中至少命中一个 gold 的比例
-        "recall_at_5": round(
-            sum(1 for r in answerable if r["recall_at_k"]) / len(answerable),
+        # HitRate@5：可回答问题中至少命中一个 gold chunk 的比例
+        "hit_rate_at_5": round(
+            sum(1 for r in answerable if r["chunk_hit_at_k"]) / len(answerable),
             4,
         )
         if answerable
         else 0.0,
-        # Gold 覆盖率@5：已匹配 gold 数 / gold 总数
-        "gold_coverage_at_5": round(matched_gold / total_gold, 4)
-        if total_gold
+        # Recall@5：每个可回答问题的 gold chunk 召回率取宏平均
+        "recall_at_5": round(
+            sum(r["chunk_recall_at_k"] for r in answerable) / len(answerable),
+            4,
+        )
+        if answerable
         else 0.0,
-        # MRR：平均倒数排名
-        "mrr": round(sum(mrr_values) / len(answerable), 4)
+        # Gold 覆盖率@5：全部 gold chunk 上的微平均召回率
+        "gold_coverage_at_5": round(matched_gold_chunks / total_gold_chunks, 4)
+        if total_gold_chunks
+        else 0.0,
+        # MRR@5：首个命中 gold chunk 的倒数排名，未命中按 0 计入
+        "mrr_at_5": round(sum(mrr_values) / len(answerable), 4)
         if answerable
         else 0.0,
         # 可回答问题中却被拒答的 id 列表（漏答）
@@ -237,14 +282,18 @@ def main() -> int:
             print(f"    LLM 失败: {result['llm_error']}")
             continue
 
-        if result["gold_sources"]:
-            if result["gold_best_rank"]:
+        if result["gold_chunk_ids"]:
+            if result["gold_chunk_best_rank"]:
                 print(
-                    f"    gold 命中: best_rank={result['gold_best_rank']} "
-                    f"missed={result['gold_missed']}"
+                    f"    chunk 命中: best_rank={result['gold_chunk_best_rank']} "
+                    f"recall@5={result['chunk_recall_at_k']} "
+                    f"missed={result['gold_chunk_missed']}"
                 )
             else:
-                print(f"    gold 未命中: {result['gold_missed']}")
+                print(
+                    f"    chunk 未命中: recall@5={result['chunk_recall_at_k']} "
+                    f"missed={result['gold_chunk_missed']}"
+                )
         
         print(
             f"    citations={result['cited_ids']} "

@@ -143,14 +143,19 @@ python scripts/run_eval.py
 | 指标 | 数值 |
 |---|---|
 | total_questions | 10 |
-| recall_at_5 | 0.875 |
-| gold_coverage_at_5 | 0.65 |
-| mrr | 0.875 |
+| hit_rate_at_5 | 0.75 |
+| recall_at_5 | 0.5833 |
+| gold_coverage_at_5 | 0.60 |
+| mrr_at_5 | 0.6042 |
 | answerable_refused | q002, q005 |
 | unanswerable_refusal_accuracy | 1.0 |
 | hallucinated_on_unanswerable | 0 |
 | invalid_citation_questions | 0（修复后） |
 | llm_errors | 0 |
+
+`hit_rate_at_5` 表示至少命中一个 gold chunk 的可回答问题比例；`recall_at_5`
+表示每题 gold chunk 召回率的宏平均；`gold_coverage_at_5` 表示全部 gold chunk
+上的微平均覆盖率；`mrr_at_5` 中未命中的问题按 0 计入。
 
 测试：`pytest -q` → 14 passed（ingest / chunker / API）。
 
@@ -158,8 +163,10 @@ python scripts/run_eval.py
 
 详见 `docs/failure_cases.md`：
 
-- **q005（检索未召回）**：MoE 稀疏门控/负载均衡问题，Top-5 全是字面相近的页（p23/p42/p41/p37/p35），
-  正确页 p24/p28/p31 未召回。PDF 单页短、术语密集，纯向量检索对术语级匹配不够。
+- **q005（检索未召回 + 图片页限制）**：MoE 稀疏门控/负载均衡问题，Top-5 全是字面相近的页
+  （p23/p42/p41/p37/p35），可读证据 p24/p28 未召回。`p31` 正文为图片，PDF 文本层只提取到
+  标题，已从文本 RAG 的 gold 中排除；后续如要覆盖该页需引入 OCR。PDF 单页短、术语密集，
+  纯向量检索对术语级匹配不够。
 - **q002（关键 chunk 未召回）**：只有公式块进入 Top-5，解释“除以 sqrt(d)”的 chunk 未进入，模型忠实拒答。
 - 未做 BM25 混合检索、RRF 融合、reranker。
 - `top_k` 上限 5 由 Prompt 的证据数决定。
