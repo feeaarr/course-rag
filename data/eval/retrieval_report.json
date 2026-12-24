@@ -1,0 +1,3544 @@
+{
+  "generated_at": "2026-12-24T08:46:52.737245+00:00",
+  "total_questions": 8,
+  "candidate_k": 20,
+  "final_k": 5,
+  "rrf_k": 60,
+  "embedding_model": "BAAI/bge-m3",
+  "methods": {
+    "vector": {
+      "hit_rate_at_5": 0.75,
+      "recall_at_5": 0.5833,
+      "gold_coverage_at_5": 0.6,
+      "mrr_at_5": 0.6042,
+      "hit_rate_at_20": 1.0,
+      "recall_at_20": 0.8333,
+      "gold_coverage_at_20": 0.85,
+      "mrr_at_20": 0.6375,
+      "avg_retrieval_ms": 31.7
+    },
+    "bm25": {
+      "hit_rate_at_5": 0.625,
+      "recall_at_5": 0.4375,
+      "gold_coverage_at_5": 0.45,
+      "mrr_at_5": 0.2646,
+      "hit_rate_at_20": 0.75,
+      "recall_at_20": 0.7083,
+      "gold_coverage_at_20": 0.7,
+      "mrr_at_20": 0.2802,
+      "avg_retrieval_ms": 2.5
+    },
+    "hybrid": {
+      "hit_rate_at_5": 0.875,
+      "recall_at_5": 0.6458,
+      "gold_coverage_at_5": 0.65,
+      "mrr_at_5": 0.5729,
+      "hit_rate_at_20": 0.875,
+      "recall_at_20": 0.8333,
+      "gold_coverage_at_20": 0.85,
+      "mrr_at_20": 0.5729,
+      "avg_retrieval_ms": 34.2
+    }
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "question": "多头注意力里为什么把每个头的维度设成 d/h？这样做在计算成本上有什么好处？",
+      "type": "answerable",
+      "gold_chunk_ids": [
+        "d2l_multihead_attention:s004:c001",
+        "d2l_multihead_attention:s003:c002"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 78.9,
+          "at_5": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "d2l_multihead_attention:s004:c001": 1,
+            "d2l_multihead_attention:s003:c002": 3
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_multihead_attention:s004:c001",
+              "score": 0.6116
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 0.6001
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_multihead_attention:s003:c002",
+              "score": 0.5875
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_03_architecture:p059:c001",
+              "score": 0.555
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c011",
+              "score": 0.5507
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_attention_scoring_functions:s010:c001",
+              "score": 0.5436
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_transformer:s006:c005",
+              "score": 0.5432
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_03_architecture:p062:c001",
+              "score": 0.5422
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c007",
+              "score": 0.5422
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c008",
+              "score": 0.5417
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_multihead_attention:s002:c001",
+              "score": 0.5413
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_multihead_attention:s004:c019",
+              "score": 0.5357
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c010",
+              "score": 0.5347
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_queries_keys_values:s002:c005",
+              "score": 0.5329
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c001",
+              "score": 0.5326
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_self_attention_positional_encoding:s003:c003",
+              "score": 0.5324
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_transformer:s008:c008",
+              "score": 0.5322
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_transformer:s008:c007",
+              "score": 0.5319
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_multihead_attention:s002:c002",
+              "score": 0.5297
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_03_architecture:p065:c001",
+              "score": 0.5293
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 5.0,
+          "at_5": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.25
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.25
+          },
+          "gold_ranks": {
+            "d2l_multihead_attention:s004:c001": 5,
+            "d2l_multihead_attention:s003:c002": 4
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_calculus:s003:c004",
+              "score": 10.842
+            },
+            {
+              "rank": 2,
+              "chunk_id": "cs336_lecture_03_architecture:p001:c001",
+              "score": 9.3814
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 8.8854
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_multihead_attention:s003:c002",
+              "score": 6.9
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_multihead_attention:s004:c001",
+              "score": 6.2559
+            },
+            {
+              "rank": 6,
+              "chunk_id": "cs336_lecture_05_gpus:p001:c001",
+              "score": 6.1539
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_07_parallelism_basics:p001:c001",
+              "score": 5.8785
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_calculus:s003:c001",
+              "score": 5.8755
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_calculus:s003:c003",
+              "score": 5.8105
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_04_moes:p001:c001",
+              "score": 5.7247
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_multihead_attention:s002:c001",
+              "score": 5.364
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c002",
+              "score": 5.2778
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_calculus:s005:c001",
+              "score": 4.9465
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_calculus:s003:c005",
+              "score": 4.9028
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_autograd:s006:c004",
+              "score": 4.8503
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_autograd:s006:c005",
+              "score": 4.537
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_multihead_attention:s002:c002",
+              "score": 4.4448
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_calculus:s003:c002",
+              "score": 4.3563
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_self_attention_positional_encoding:s005:c009",
+              "score": 4.2371
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_calculus:s003:c006",
+              "score": 4.1756
+            }
+          ]
+        },
+        "hybrid": {
+          "latency_ms": 84.0,
+          "at_5": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5
+          },
+          "gold_ranks": {
+            "d2l_multihead_attention:s004:c001": 2,
+            "d2l_multihead_attention:s003:c002": 3
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 0.032,
+              "vector_rank": 2,
+              "vector_score": 0.6001,
+              "bm25_rank": 3,
+              "bm25_score": 8.8854
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_multihead_attention:s004:c001",
+              "score": 0.0318,
+              "vector_rank": 1,
+              "vector_score": 0.6116,
+              "bm25_rank": 5,
+              "bm25_score": 6.2559
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_multihead_attention:s003:c002",
+              "score": 0.0315,
+              "vector_rank": 3,
+              "vector_score": 0.5875,
+              "bm25_rank": 4,
+              "bm25_score": 6.9
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_multihead_attention:s002:c001",
+              "score": 0.0282,
+              "vector_rank": 11,
+              "vector_score": 0.5413,
+              "bm25_rank": 11,
+              "bm25_score": 5.364
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_multihead_attention:s002:c002",
+              "score": 0.0256,
+              "vector_rank": 19,
+              "vector_score": 0.5297,
+              "bm25_rank": 17,
+              "bm25_score": 4.4448
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_calculus:s003:c004",
+              "score": 0.0164,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 1,
+              "bm25_score": 10.842
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_03_architecture:p001:c001",
+              "score": 0.0161,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 2,
+              "bm25_score": 9.3814
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_03_architecture:p059:c001",
+              "score": 0.0156,
+              "vector_rank": 4,
+              "vector_score": 0.555,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c011",
+              "score": 0.0154,
+              "vector_rank": 5,
+              "vector_score": 0.5507,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_05_gpus:p001:c001",
+              "score": 0.0152,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 6,
+              "bm25_score": 6.1539
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_attention_scoring_functions:s010:c001",
+              "score": 0.0152,
+              "vector_rank": 6,
+              "vector_score": 0.5436,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_07_parallelism_basics:p001:c001",
+              "score": 0.0149,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 7,
+              "bm25_score": 5.8785
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s006:c005",
+              "score": 0.0149,
+              "vector_rank": 7,
+              "vector_score": 0.5432,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 14,
+              "chunk_id": "cs336_lecture_03_architecture:p062:c001",
+              "score": 0.0147,
+              "vector_rank": 8,
+              "vector_score": 0.5422,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_calculus:s003:c001",
+              "score": 0.0147,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 8,
+              "bm25_score": 5.8755
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c007",
+              "score": 0.0145,
+              "vector_rank": 9,
+              "vector_score": 0.5422,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_calculus:s003:c003",
+              "score": 0.0145,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 9,
+              "bm25_score": 5.8105
+            },
+            {
+              "rank": 18,
+              "chunk_id": "cs336_lecture_04_moes:p001:c001",
+              "score": 0.0143,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 10,
+              "bm25_score": 5.7247
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c008",
+              "score": 0.0143,
+              "vector_rank": 10,
+              "vector_score": 0.5417,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c002",
+              "score": 0.0139,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 12,
+              "bm25_score": 5.2778
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q002",
+      "question": "缩放点积注意力里为什么要除以 sqrt(d_k)？",
+      "type": "answerable",
+      "gold_chunk_ids": [
+        "d2l_attention_scoring_functions:s003:c002",
+        "d2l_attention_scoring_functions:s003:c003"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 31.9,
+          "at_5": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "at_20": {
+            "matched": 1,
+            "recall": 0.5,
+            "reciprocal_rank": 0.1667
+          },
+          "gold_ranks": {
+            "d2l_attention_scoring_functions:s003:c002": null,
+            "d2l_attention_scoring_functions:s003:c003": 6
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c004",
+              "score": 0.5959
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c002",
+              "score": 0.5929
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c001",
+              "score": 0.5807
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c001",
+              "score": 0.5789
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c001",
+              "score": 0.576
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c003",
+              "score": 0.5697
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c003",
+              "score": 0.5633
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c002",
+              "score": 0.5625
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_queries_keys_values:s002:c005",
+              "score": 0.5534
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c007",
+              "score": 0.5523
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_attention_scoring_functions:s005:c002",
+              "score": 0.5522
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c005",
+              "score": 0.5509
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_self_attention_positional_encoding:s004:c004",
+              "score": 0.5509
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c004",
+              "score": 0.5486
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c011",
+              "score": 0.5478
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c009",
+              "score": 0.5431
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_queries_keys_values:s002:c006",
+              "score": 0.5417
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c010",
+              "score": 0.5406
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c007",
+              "score": 0.5371
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_03_architecture:p065:c001",
+              "score": 0.5364
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 1.9,
+          "at_5": {
+            "matched": 1,
+            "recall": 0.5,
+            "reciprocal_rank": 0.3333
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.3333
+          },
+          "gold_ranks": {
+            "d2l_attention_scoring_functions:s003:c002": 6,
+            "d2l_attention_scoring_functions:s003:c003": 3
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 14.8825
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c004",
+              "score": 12.9491
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c003",
+              "score": 10.9827
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c002",
+              "score": 9.2145
+            },
+            {
+              "rank": 5,
+              "chunk_id": "cs336_lecture_03_architecture:p001:c001",
+              "score": 7.7589
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c002",
+              "score": 7.1827
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_queries_keys_values:s002:c005",
+              "score": 6.9512
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c004",
+              "score": 6.8476
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c006",
+              "score": 6.7812
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c007",
+              "score": 6.7635
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c003",
+              "score": 6.6737
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c005",
+              "score": 6.6384
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_queries_keys_values:s005:c001",
+              "score": 6.3421
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c001",
+              "score": 6.3224
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_queries_keys_values:s002:c006",
+              "score": 5.9269
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_queries_keys_values:s002:c004",
+              "score": 5.3572
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_calculus:s003:c005",
+              "score": 4.9028
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_autograd:s006:c004",
+              "score": 4.8503
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_attention_scoring_functions:s006:c002",
+              "score": 4.8023
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_attention_scoring_functions:s006:c001",
+              "score": 4.7774
+            }
+          ]
+        },
+        "hybrid": {
+          "latency_ms": 33.8,
+          "at_5": {
+            "matched": 1,
+            "recall": 0.5,
+            "reciprocal_rank": 0.3333
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.3333
+          },
+          "gold_ranks": {
+            "d2l_attention_scoring_functions:s003:c002": 14,
+            "d2l_attention_scoring_functions:s003:c003": 3
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c004",
+              "score": 0.0325,
+              "vector_rank": 1,
+              "vector_score": 0.5959,
+              "bm25_rank": 2,
+              "bm25_score": 12.9491
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c002",
+              "score": 0.0318,
+              "vector_rank": 2,
+              "vector_score": 0.5929,
+              "bm25_rank": 4,
+              "bm25_score": 9.2145
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c003",
+              "score": 0.031,
+              "vector_rank": 6,
+              "vector_score": 0.5697,
+              "bm25_rank": 3,
+              "bm25_score": 10.9827
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_queries_keys_values:s002:c005",
+              "score": 0.0294,
+              "vector_rank": 9,
+              "vector_score": 0.5534,
+              "bm25_rank": 7,
+              "bm25_score": 6.9512
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c001",
+              "score": 0.0294,
+              "vector_rank": 3,
+              "vector_score": 0.5807,
+              "bm25_rank": 14,
+              "bm25_score": 6.3224
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c007",
+              "score": 0.0286,
+              "vector_rank": 10,
+              "vector_score": 0.5523,
+              "bm25_rank": 10,
+              "bm25_score": 6.7635
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c004",
+              "score": 0.0282,
+              "vector_rank": 14,
+              "vector_score": 0.5486,
+              "bm25_rank": 8,
+              "bm25_score": 6.8476
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c005",
+              "score": 0.0278,
+              "vector_rank": 12,
+              "vector_score": 0.5509,
+              "bm25_rank": 12,
+              "bm25_score": 6.6384
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_queries_keys_values:s002:c006",
+              "score": 0.0263,
+              "vector_rank": 17,
+              "vector_score": 0.5417,
+              "bm25_rank": 15,
+              "bm25_score": 5.9269
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 0.0164,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 1,
+              "bm25_score": 14.8825
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c001",
+              "score": 0.0156,
+              "vector_rank": 4,
+              "vector_score": 0.5789,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_03_architecture:p001:c001",
+              "score": 0.0154,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 5,
+              "bm25_score": 7.7589
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c001",
+              "score": 0.0154,
+              "vector_rank": 5,
+              "vector_score": 0.576,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_attention_scoring_functions:s003:c002",
+              "score": 0.0152,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 6,
+              "bm25_score": 7.1827
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c003",
+              "score": 0.0149,
+              "vector_rank": 7,
+              "vector_score": 0.5633,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c002",
+              "score": 0.0147,
+              "vector_rank": 8,
+              "vector_score": 0.5625,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c006",
+              "score": 0.0145,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 9,
+              "bm25_score": 6.7812
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_attention_scoring_functions:s005:c002",
+              "score": 0.0141,
+              "vector_rank": 11,
+              "vector_score": 0.5522,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_attention_scoring_functions:s007:c003",
+              "score": 0.0141,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 11,
+              "bm25_score": 6.6737
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_queries_keys_values:s005:c001",
+              "score": 0.0137,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 13,
+              "bm25_score": 6.3421
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q003",
+      "question": "Transformer 的 Encoder 和 Decoder 在结构上有什么不同？",
+      "type": "multi_hop",
+      "gold_chunk_ids": [
+        "d2l_transformer:s003:c002",
+        "d2l_transformer:s003:c004",
+        "d2l_transformer:s007:c001"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 24.2,
+          "at_5": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 0.3333
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 0.3333
+          },
+          "gold_ranks": {
+            "d2l_transformer:s003:c002": 3,
+            "d2l_transformer:s003:c004": 14,
+            "d2l_transformer:s007:c001": 4
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_transformer:s003:c001",
+              "score": 0.7072
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_transformer:s009:c001",
+              "score": 0.6963
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_transformer:s003:c002",
+              "score": 0.6844
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_transformer:s007:c001",
+              "score": 0.6627
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_transformer:s003:c003",
+              "score": 0.6575
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_transformer:s008:c001",
+              "score": 0.6554
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_transformer:s006:c001",
+              "score": 0.6346
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_transformer:s007:c008",
+              "score": 0.6264
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_transformer:s008:c002",
+              "score": 0.6108
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_bert:s005:c010",
+              "score": 0.6082
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_transformer:s006:c016",
+              "score": 0.6069
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_transformer:s006:c012",
+              "score": 0.6063
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s008:c013",
+              "score": 0.6059
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_transformer:s003:c004",
+              "score": 0.6033
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_transformer:s006:c014",
+              "score": 0.5963
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_transformer:s007:c017",
+              "score": 0.5872
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_transformer:s007:c005",
+              "score": 0.5859
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_transformer:s006:c006",
+              "score": 0.5789
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_transformer:s007:c021",
+              "score": 0.5778
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_transformer:s007:c018",
+              "score": 0.5752
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 1.6,
+          "at_5": {
+            "matched": 1,
+            "recall": 0.3333,
+            "reciprocal_rank": 0.2
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 0.2
+          },
+          "gold_ranks": {
+            "d2l_transformer:s003:c002": null,
+            "d2l_transformer:s003:c004": 7,
+            "d2l_transformer:s007:c001": 5
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_transformer:s003:c001",
+              "score": 13.1439
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_transformer:s003:c003",
+              "score": 13.1372
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_transformer:s009:c001",
+              "score": 12.0768
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_transformer:s008:c001",
+              "score": 10.8473
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_transformer:s007:c001",
+              "score": 10.7637
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_transformer:s007:c017",
+              "score": 10.1824
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_transformer:s003:c004",
+              "score": 9.9841
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_transformer:s008:c013",
+              "score": 8.875
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_transformer:s007:c016",
+              "score": 8.8538
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_transformer:s008:c003",
+              "score": 8.3063
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_transformer:s007:c015",
+              "score": 8.056
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_transformer:s006:c001",
+              "score": 8.0186
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s008:c008",
+              "score": 7.9248
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_transformer:s008:c002",
+              "score": 7.8679
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_transformer:s007:c005",
+              "score": 7.8355
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_transformer:s010:c001",
+              "score": 7.621
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_transformer:s006:c016",
+              "score": 7.5416
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_transformer:s007:c008",
+              "score": 7.4373
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_transformer:s007:c002",
+              "score": 7.3014
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_bert:s005:c003",
+              "score": 7.1631
+            }
+          ]
+        },
+        "hybrid": {
+          "latency_ms": 25.9,
+          "at_5": {
+            "matched": 1,
+            "recall": 0.3333,
+            "reciprocal_rank": 0.25
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 0.25
+          },
+          "gold_ranks": {
+            "d2l_transformer:s003:c002": 14,
+            "d2l_transformer:s003:c004": 7,
+            "d2l_transformer:s007:c001": 4
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_transformer:s003:c001",
+              "score": 0.0328,
+              "vector_rank": 1,
+              "vector_score": 0.7072,
+              "bm25_rank": 1,
+              "bm25_score": 13.1439
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_transformer:s009:c001",
+              "score": 0.032,
+              "vector_rank": 2,
+              "vector_score": 0.6963,
+              "bm25_rank": 3,
+              "bm25_score": 12.0768
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_transformer:s003:c003",
+              "score": 0.0315,
+              "vector_rank": 5,
+              "vector_score": 0.6575,
+              "bm25_rank": 2,
+              "bm25_score": 13.1372
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_transformer:s007:c001",
+              "score": 0.031,
+              "vector_rank": 4,
+              "vector_score": 0.6627,
+              "bm25_rank": 5,
+              "bm25_score": 10.7637
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_transformer:s008:c001",
+              "score": 0.0308,
+              "vector_rank": 6,
+              "vector_score": 0.6554,
+              "bm25_rank": 4,
+              "bm25_score": 10.8473
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_transformer:s006:c001",
+              "score": 0.0288,
+              "vector_rank": 7,
+              "vector_score": 0.6346,
+              "bm25_rank": 12,
+              "bm25_score": 8.0186
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_transformer:s003:c004",
+              "score": 0.0284,
+              "vector_rank": 14,
+              "vector_score": 0.6033,
+              "bm25_rank": 7,
+              "bm25_score": 9.9841
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_transformer:s008:c013",
+              "score": 0.0284,
+              "vector_rank": 13,
+              "vector_score": 0.6059,
+              "bm25_rank": 8,
+              "bm25_score": 8.875
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_transformer:s007:c017",
+              "score": 0.0283,
+              "vector_rank": 16,
+              "vector_score": 0.5872,
+              "bm25_rank": 6,
+              "bm25_score": 10.1824
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_transformer:s008:c002",
+              "score": 0.028,
+              "vector_rank": 9,
+              "vector_score": 0.6108,
+              "bm25_rank": 14,
+              "bm25_score": 7.8679
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_transformer:s007:c008",
+              "score": 0.0275,
+              "vector_rank": 8,
+              "vector_score": 0.6264,
+              "bm25_rank": 18,
+              "bm25_score": 7.4373
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_transformer:s006:c016",
+              "score": 0.0271,
+              "vector_rank": 11,
+              "vector_score": 0.6069,
+              "bm25_rank": 17,
+              "bm25_score": 7.5416
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s007:c005",
+              "score": 0.0263,
+              "vector_rank": 17,
+              "vector_score": 0.5859,
+              "bm25_rank": 15,
+              "bm25_score": 7.8355
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_transformer:s003:c002",
+              "score": 0.0159,
+              "vector_rank": 3,
+              "vector_score": 0.6844,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_transformer:s007:c016",
+              "score": 0.0145,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 9,
+              "bm25_score": 8.8538
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_bert:s005:c010",
+              "score": 0.0143,
+              "vector_rank": 10,
+              "vector_score": 0.6082,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_transformer:s008:c003",
+              "score": 0.0143,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 10,
+              "bm25_score": 8.3063
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_transformer:s007:c015",
+              "score": 0.0141,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 11,
+              "bm25_score": 8.056
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_transformer:s006:c012",
+              "score": 0.0139,
+              "vector_rank": 12,
+              "vector_score": 0.6063,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_transformer:s008:c008",
+              "score": 0.0137,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 13,
+              "bm25_score": 7.9248
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q004",
+      "question": "自注意力里为什么需要位置编码？正弦位置编码和可学习位置编码有什么区别？",
+      "type": "multi_hop",
+      "gold_chunk_ids": [
+        "d2l_self_attention_positional_encoding:s005:c001",
+        "d2l_self_attention_positional_encoding:s005:c002",
+        "d2l_self_attention_positional_encoding:s008:c001"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 23.4,
+          "at_5": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "d2l_self_attention_positional_encoding:s005:c001": 1,
+            "d2l_self_attention_positional_encoding:s005:c002": null,
+            "d2l_self_attention_positional_encoding:s008:c001": 3
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_self_attention_positional_encoding:s005:c001",
+              "score": 0.6104
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_transformer:s006:c015",
+              "score": 0.6022
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_self_attention_positional_encoding:s008:c001",
+              "score": 0.5859
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_self_attention_positional_encoding:s009:c001",
+              "score": 0.5818
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_self_attention_positional_encoding:s002:c001",
+              "score": 0.5773
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_self_attention_positional_encoding:s002:c002",
+              "score": 0.5595
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_transformer:s006:c013",
+              "score": 0.5566
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_transformer:s007:c013",
+              "score": 0.5415
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_transformer:s008:c008",
+              "score": 0.5397
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_transformer:s006:c011",
+              "score": 0.5381
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_transformer:s006:c009",
+              "score": 0.5328
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_transformer:s003:c004",
+              "score": 0.5311
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s008:c006",
+              "score": 0.5301
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_transformer:s007:c004",
+              "score": 0.5295
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_transformer:s007:c026",
+              "score": 0.5268
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_self_attention_positional_encoding:s007:c001",
+              "score": 0.5203
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_transformer:s007:c014",
+              "score": 0.5174
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_self_attention_positional_encoding:s004:c001",
+              "score": 0.5161
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_transformer:s008:c001",
+              "score": 0.5158
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_transformer:s008:c012",
+              "score": 0.5151
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 2.6,
+          "at_5": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "at_20": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "gold_ranks": {
+            "d2l_self_attention_positional_encoding:s005:c001": null,
+            "d2l_self_attention_positional_encoding:s005:c002": null,
+            "d2l_self_attention_positional_encoding:s008:c001": null
+          },
+          "top_20": []
+        },
+        "hybrid": {
+          "latency_ms": 26.0,
+          "at_5": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "d2l_self_attention_positional_encoding:s005:c001": 1,
+            "d2l_self_attention_positional_encoding:s005:c002": null,
+            "d2l_self_attention_positional_encoding:s008:c001": 3
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_self_attention_positional_encoding:s005:c001",
+              "score": 0.0164,
+              "vector_rank": 1,
+              "vector_score": 0.6104,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_transformer:s006:c015",
+              "score": 0.0161,
+              "vector_rank": 2,
+              "vector_score": 0.6022,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_self_attention_positional_encoding:s008:c001",
+              "score": 0.0159,
+              "vector_rank": 3,
+              "vector_score": 0.5859,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_self_attention_positional_encoding:s009:c001",
+              "score": 0.0156,
+              "vector_rank": 4,
+              "vector_score": 0.5818,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_self_attention_positional_encoding:s002:c001",
+              "score": 0.0154,
+              "vector_rank": 5,
+              "vector_score": 0.5773,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_self_attention_positional_encoding:s002:c002",
+              "score": 0.0152,
+              "vector_rank": 6,
+              "vector_score": 0.5595,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_transformer:s006:c013",
+              "score": 0.0149,
+              "vector_rank": 7,
+              "vector_score": 0.5566,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_transformer:s007:c013",
+              "score": 0.0147,
+              "vector_rank": 8,
+              "vector_score": 0.5415,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_transformer:s008:c008",
+              "score": 0.0145,
+              "vector_rank": 9,
+              "vector_score": 0.5397,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_transformer:s006:c011",
+              "score": 0.0143,
+              "vector_rank": 10,
+              "vector_score": 0.5381,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_transformer:s006:c009",
+              "score": 0.0141,
+              "vector_rank": 11,
+              "vector_score": 0.5328,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_transformer:s003:c004",
+              "score": 0.0139,
+              "vector_rank": 12,
+              "vector_score": 0.5311,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s008:c006",
+              "score": 0.0137,
+              "vector_rank": 13,
+              "vector_score": 0.5301,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_transformer:s007:c004",
+              "score": 0.0135,
+              "vector_rank": 14,
+              "vector_score": 0.5295,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_transformer:s007:c026",
+              "score": 0.0133,
+              "vector_rank": 15,
+              "vector_score": 0.5268,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_self_attention_positional_encoding:s007:c001",
+              "score": 0.0132,
+              "vector_rank": 16,
+              "vector_score": 0.5203,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_transformer:s007:c014",
+              "score": 0.013,
+              "vector_rank": 17,
+              "vector_score": 0.5174,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_self_attention_positional_encoding:s004:c001",
+              "score": 0.0128,
+              "vector_rank": 18,
+              "vector_score": 0.5161,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_transformer:s008:c001",
+              "score": 0.0127,
+              "vector_rank": 19,
+              "vector_score": 0.5158,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_transformer:s008:c012",
+              "score": 0.0125,
+              "vector_rank": 20,
+              "vector_score": 0.5151,
+              "bm25_rank": null,
+              "bm25_score": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q005",
+      "question": "MoE（混合专家）层里稀疏门控和负载均衡损失分别解决什么问题？",
+      "type": "answerable",
+      "gold_chunk_ids": [
+        "cs336_lecture_04_moes:p024:c001",
+        "cs336_lecture_04_moes:p028:c001"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 23.5,
+          "at_5": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "at_20": {
+            "matched": 1,
+            "recall": 0.5,
+            "reciprocal_rank": 0.1
+          },
+          "gold_ranks": {
+            "cs336_lecture_04_moes:p024:c001": 10,
+            "cs336_lecture_04_moes:p028:c001": null
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "cs336_lecture_04_moes:p023:c001",
+              "score": 0.595
+            },
+            {
+              "rank": 2,
+              "chunk_id": "cs336_lecture_04_moes:p042:c001",
+              "score": 0.5941
+            },
+            {
+              "rank": 3,
+              "chunk_id": "cs336_lecture_04_moes:p041:c001",
+              "score": 0.5614
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_04_moes:p037:c001",
+              "score": 0.5366
+            },
+            {
+              "rank": 5,
+              "chunk_id": "cs336_lecture_04_moes:p035:c001",
+              "score": 0.536
+            },
+            {
+              "rank": 6,
+              "chunk_id": "cs336_lecture_04_moes:p031:c001",
+              "score": 0.5287
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_04_moes:p003:c001",
+              "score": 0.5204
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_04_moes:p039:c001",
+              "score": 0.5202
+            },
+            {
+              "rank": 9,
+              "chunk_id": "cs336_lecture_04_moes:p043:c001",
+              "score": 0.5166
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_04_moes:p024:c001",
+              "score": 0.5099
+            },
+            {
+              "rank": 11,
+              "chunk_id": "cs336_lecture_04_moes:p014:c001",
+              "score": 0.5053
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_04_moes:p040:c001",
+              "score": 0.5052
+            },
+            {
+              "rank": 13,
+              "chunk_id": "cs336_lecture_04_moes:p020:c001",
+              "score": 0.5014
+            },
+            {
+              "rank": 14,
+              "chunk_id": "cs336_lecture_04_moes:p007:c001",
+              "score": 0.4943
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_bert:s002:c003",
+              "score": 0.489
+            },
+            {
+              "rank": 16,
+              "chunk_id": "cs336_lecture_04_moes:p045:c001",
+              "score": 0.4827
+            },
+            {
+              "rank": 17,
+              "chunk_id": "cs336_lecture_04_moes:p011:c001",
+              "score": 0.4804
+            },
+            {
+              "rank": 18,
+              "chunk_id": "cs336_lecture_04_moes:p047:c001",
+              "score": 0.4791
+            },
+            {
+              "rank": 19,
+              "chunk_id": "cs336_lecture_04_moes:p034:c001",
+              "score": 0.4775
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_04_moes:p038:c001",
+              "score": 0.4759
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 2.0,
+          "at_5": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "at_20": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "gold_ranks": {
+            "cs336_lecture_04_moes:p024:c001": null,
+            "cs336_lecture_04_moes:p028:c001": null
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "cs336_lecture_04_moes:p013:c001",
+              "score": 6.3254
+            },
+            {
+              "rank": 2,
+              "chunk_id": "cs336_lecture_04_moes:p034:c001",
+              "score": 6.2153
+            },
+            {
+              "rank": 3,
+              "chunk_id": "cs336_lecture_04_moes:p009:c001",
+              "score": 6.1946
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_04_moes:p040:c001",
+              "score": 5.833
+            },
+            {
+              "rank": 5,
+              "chunk_id": "cs336_lecture_04_moes:p011:c001",
+              "score": 5.7788
+            },
+            {
+              "rank": 6,
+              "chunk_id": "cs336_lecture_04_moes:p041:c001",
+              "score": 5.6144
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_04_moes:p014:c001",
+              "score": 5.5643
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_04_moes:p038:c001",
+              "score": 5.2247
+            },
+            {
+              "rank": 9,
+              "chunk_id": "cs336_lecture_04_moes:p008:c001",
+              "score": 5.0487
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_04_moes:p010:c001",
+              "score": 4.9651
+            },
+            {
+              "rank": 11,
+              "chunk_id": "cs336_lecture_04_moes:p033:c001",
+              "score": 4.7676
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_04_moes:p039:c001",
+              "score": 4.7676
+            },
+            {
+              "rank": 13,
+              "chunk_id": "cs336_lecture_04_moes:p003:c001",
+              "score": 4.73
+            },
+            {
+              "rank": 14,
+              "chunk_id": "cs336_lecture_04_moes:p020:c001",
+              "score": 4.693
+            },
+            {
+              "rank": 15,
+              "chunk_id": "cs336_lecture_04_moes:p043:c001",
+              "score": 4.6565
+            },
+            {
+              "rank": 16,
+              "chunk_id": "cs336_lecture_04_moes:p044:c001",
+              "score": 4.6206
+            },
+            {
+              "rank": 17,
+              "chunk_id": "cs336_lecture_04_moes:p037:c001",
+              "score": 4.5162
+            },
+            {
+              "rank": 18,
+              "chunk_id": "cs336_lecture_04_moes:p042:c001",
+              "score": 4.5162
+            },
+            {
+              "rank": 19,
+              "chunk_id": "cs336_lecture_04_moes:p046:c001",
+              "score": 4.4491
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_04_moes:p047:c001",
+              "score": 4.3522
+            }
+          ]
+        },
+        "hybrid": {
+          "latency_ms": 25.5,
+          "at_5": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "at_20": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "gold_ranks": {
+            "cs336_lecture_04_moes:p024:c001": null,
+            "cs336_lecture_04_moes:p028:c001": null
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "cs336_lecture_04_moes:p041:c001",
+              "score": 0.031,
+              "vector_rank": 3,
+              "vector_score": 0.5614,
+              "bm25_rank": 6,
+              "bm25_score": 5.6144
+            },
+            {
+              "rank": 2,
+              "chunk_id": "cs336_lecture_04_moes:p040:c001",
+              "score": 0.0295,
+              "vector_rank": 12,
+              "vector_score": 0.5052,
+              "bm25_rank": 4,
+              "bm25_score": 5.833
+            },
+            {
+              "rank": 3,
+              "chunk_id": "cs336_lecture_04_moes:p014:c001",
+              "score": 0.029,
+              "vector_rank": 11,
+              "vector_score": 0.5053,
+              "bm25_rank": 7,
+              "bm25_score": 5.5643
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_04_moes:p042:c001",
+              "score": 0.0289,
+              "vector_rank": 2,
+              "vector_score": 0.5941,
+              "bm25_rank": 18,
+              "bm25_score": 4.5162
+            },
+            {
+              "rank": 5,
+              "chunk_id": "cs336_lecture_04_moes:p034:c001",
+              "score": 0.0288,
+              "vector_rank": 19,
+              "vector_score": 0.4775,
+              "bm25_rank": 2,
+              "bm25_score": 6.2153
+            },
+            {
+              "rank": 6,
+              "chunk_id": "cs336_lecture_04_moes:p003:c001",
+              "score": 0.0286,
+              "vector_rank": 7,
+              "vector_score": 0.5204,
+              "bm25_rank": 13,
+              "bm25_score": 4.73
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_04_moes:p037:c001",
+              "score": 0.0286,
+              "vector_rank": 4,
+              "vector_score": 0.5366,
+              "bm25_rank": 17,
+              "bm25_score": 4.5162
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_04_moes:p039:c001",
+              "score": 0.0286,
+              "vector_rank": 8,
+              "vector_score": 0.5202,
+              "bm25_rank": 12,
+              "bm25_score": 4.7676
+            },
+            {
+              "rank": 9,
+              "chunk_id": "cs336_lecture_04_moes:p011:c001",
+              "score": 0.0284,
+              "vector_rank": 17,
+              "vector_score": 0.4804,
+              "bm25_rank": 5,
+              "bm25_score": 5.7788
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_04_moes:p043:c001",
+              "score": 0.0278,
+              "vector_rank": 9,
+              "vector_score": 0.5166,
+              "bm25_rank": 15,
+              "bm25_score": 4.6565
+            },
+            {
+              "rank": 11,
+              "chunk_id": "cs336_lecture_04_moes:p020:c001",
+              "score": 0.0272,
+              "vector_rank": 13,
+              "vector_score": 0.5014,
+              "bm25_rank": 14,
+              "bm25_score": 4.693
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_04_moes:p038:c001",
+              "score": 0.0272,
+              "vector_rank": 20,
+              "vector_score": 0.4759,
+              "bm25_rank": 8,
+              "bm25_score": 5.2247
+            },
+            {
+              "rank": 13,
+              "chunk_id": "cs336_lecture_04_moes:p047:c001",
+              "score": 0.0253,
+              "vector_rank": 18,
+              "vector_score": 0.4791,
+              "bm25_rank": 20,
+              "bm25_score": 4.3522
+            },
+            {
+              "rank": 14,
+              "chunk_id": "cs336_lecture_04_moes:p013:c001",
+              "score": 0.0164,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 1,
+              "bm25_score": 6.3254
+            },
+            {
+              "rank": 15,
+              "chunk_id": "cs336_lecture_04_moes:p023:c001",
+              "score": 0.0164,
+              "vector_rank": 1,
+              "vector_score": 0.595,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 16,
+              "chunk_id": "cs336_lecture_04_moes:p009:c001",
+              "score": 0.0159,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 3,
+              "bm25_score": 6.1946
+            },
+            {
+              "rank": 17,
+              "chunk_id": "cs336_lecture_04_moes:p035:c001",
+              "score": 0.0154,
+              "vector_rank": 5,
+              "vector_score": 0.536,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 18,
+              "chunk_id": "cs336_lecture_04_moes:p031:c001",
+              "score": 0.0152,
+              "vector_rank": 6,
+              "vector_score": 0.5287,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 19,
+              "chunk_id": "cs336_lecture_04_moes:p008:c001",
+              "score": 0.0145,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 9,
+              "bm25_score": 5.0487
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_04_moes:p010:c001",
+              "score": 0.0143,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 10,
+              "bm25_score": 4.9651
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q006",
+      "question": "缩放定律（scaling laws）里损失随模型参数量、数据量的幂律关系大致是什么？",
+      "type": "answerable",
+      "gold_chunk_ids": [
+        "cs336_lecture_09_scaling_laws_basics:p015:c001",
+        "cs336_lecture_09_scaling_laws_basics:p040:c001"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 23.8,
+          "at_5": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "cs336_lecture_09_scaling_laws_basics:p015:c001": 2,
+            "cs336_lecture_09_scaling_laws_basics:p040:c001": 1
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p040:c001",
+              "score": 0.6118
+            },
+            {
+              "rank": 2,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p015:c001",
+              "score": 0.5522
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_word2vec:s005:c001",
+              "score": 0.5488
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p043:c001",
+              "score": 0.5319
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_calculus:s003:c001",
+              "score": 0.5308
+            },
+            {
+              "rank": 6,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p053:c001",
+              "score": 0.5303
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p025:c001",
+              "score": 0.523
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p019:c001",
+              "score": 0.5217
+            },
+            {
+              "rank": 9,
+              "chunk_id": "cs336_lecture_07_parallelism_basics:p014:c001",
+              "score": 0.5211
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p006:c001",
+              "score": 0.5175
+            },
+            {
+              "rank": 11,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p023:c001",
+              "score": 0.5167
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p022:c001",
+              "score": 0.5115
+            },
+            {
+              "rank": 13,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p016:c001",
+              "score": 0.5074
+            },
+            {
+              "rank": 14,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p041:c001",
+              "score": 0.5062
+            },
+            {
+              "rank": 15,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p012:c001",
+              "score": 0.5062
+            },
+            {
+              "rank": 16,
+              "chunk_id": "cs336_lecture_04_moes:p031:c001",
+              "score": 0.506
+            },
+            {
+              "rank": 17,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p014:c001",
+              "score": 0.4984
+            },
+            {
+              "rank": 18,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p020:c001",
+              "score": 0.4972
+            },
+            {
+              "rank": 19,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p039:c001",
+              "score": 0.4966
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p005:c001",
+              "score": 0.4938
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 2.5,
+          "at_5": {
+            "matched": 0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.125
+          },
+          "gold_ranks": {
+            "cs336_lecture_09_scaling_laws_basics:p015:c001": 20,
+            "cs336_lecture_09_scaling_laws_basics:p040:c001": 8
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p014:c001",
+              "score": 10.2308
+            },
+            {
+              "rank": 2,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p013:c001",
+              "score": 9.9676
+            },
+            {
+              "rank": 3,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p008:c001",
+              "score": 9.9107
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p005:c001",
+              "score": 9.6683
+            },
+            {
+              "rank": 5,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p053:c001",
+              "score": 9.327
+            },
+            {
+              "rank": 6,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p026:c001",
+              "score": 9.2385
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p009:c001",
+              "score": 9.0815
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p040:c001",
+              "score": 9.027
+            },
+            {
+              "rank": 9,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p020:c001",
+              "score": 8.9866
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p016:c001",
+              "score": 8.9276
+            },
+            {
+              "rank": 11,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p023:c001",
+              "score": 8.9023
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p019:c001",
+              "score": 8.7319
+            },
+            {
+              "rank": 13,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p004:c001",
+              "score": 8.6257
+            },
+            {
+              "rank": 14,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p018:c001",
+              "score": 8.4539
+            },
+            {
+              "rank": 15,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p022:c001",
+              "score": 8.0812
+            },
+            {
+              "rank": 16,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p021:c001",
+              "score": 7.8735
+            },
+            {
+              "rank": 17,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p043:c001",
+              "score": 7.8024
+            },
+            {
+              "rank": 18,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p045:c001",
+              "score": 7.683
+            },
+            {
+              "rank": 19,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p025:c001",
+              "score": 7.5672
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p015:c001",
+              "score": 7.4549
+            }
+          ]
+        },
+        "hybrid": {
+          "latency_ms": 26.3,
+          "at_5": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "cs336_lecture_09_scaling_laws_basics:p015:c001": 4,
+            "cs336_lecture_09_scaling_laws_basics:p040:c001": 1
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p040:c001",
+              "score": 0.0311,
+              "vector_rank": 1,
+              "vector_score": 0.6118,
+              "bm25_rank": 8,
+              "bm25_score": 9.027
+            },
+            {
+              "rank": 2,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p053:c001",
+              "score": 0.0305,
+              "vector_rank": 6,
+              "vector_score": 0.5303,
+              "bm25_rank": 5,
+              "bm25_score": 9.327
+            },
+            {
+              "rank": 3,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p014:c001",
+              "score": 0.0294,
+              "vector_rank": 17,
+              "vector_score": 0.4984,
+              "bm25_rank": 1,
+              "bm25_score": 10.2308
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p015:c001",
+              "score": 0.0286,
+              "vector_rank": 2,
+              "vector_score": 0.5522,
+              "bm25_rank": 20,
+              "bm25_score": 7.4549
+            },
+            {
+              "rank": 5,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p043:c001",
+              "score": 0.0286,
+              "vector_rank": 4,
+              "vector_score": 0.5319,
+              "bm25_rank": 17,
+              "bm25_score": 7.8024
+            },
+            {
+              "rank": 6,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p019:c001",
+              "score": 0.0286,
+              "vector_rank": 8,
+              "vector_score": 0.5217,
+              "bm25_rank": 12,
+              "bm25_score": 8.7319
+            },
+            {
+              "rank": 7,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p023:c001",
+              "score": 0.0282,
+              "vector_rank": 11,
+              "vector_score": 0.5167,
+              "bm25_rank": 11,
+              "bm25_score": 8.9023
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p005:c001",
+              "score": 0.0281,
+              "vector_rank": 20,
+              "vector_score": 0.4938,
+              "bm25_rank": 4,
+              "bm25_score": 9.6683
+            },
+            {
+              "rank": 9,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p016:c001",
+              "score": 0.028,
+              "vector_rank": 13,
+              "vector_score": 0.5074,
+              "bm25_rank": 10,
+              "bm25_score": 8.9276
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p025:c001",
+              "score": 0.0276,
+              "vector_rank": 7,
+              "vector_score": 0.523,
+              "bm25_rank": 19,
+              "bm25_score": 7.5672
+            },
+            {
+              "rank": 11,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p020:c001",
+              "score": 0.0273,
+              "vector_rank": 18,
+              "vector_score": 0.4972,
+              "bm25_rank": 9,
+              "bm25_score": 8.9866
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p022:c001",
+              "score": 0.0272,
+              "vector_rank": 12,
+              "vector_score": 0.5115,
+              "bm25_rank": 15,
+              "bm25_score": 8.0812
+            },
+            {
+              "rank": 13,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p013:c001",
+              "score": 0.0161,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 2,
+              "bm25_score": 9.9676
+            },
+            {
+              "rank": 14,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p008:c001",
+              "score": 0.0159,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 3,
+              "bm25_score": 9.9107
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_word2vec:s005:c001",
+              "score": 0.0159,
+              "vector_rank": 3,
+              "vector_score": 0.5488,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_calculus:s003:c001",
+              "score": 0.0154,
+              "vector_rank": 5,
+              "vector_score": 0.5308,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 17,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p026:c001",
+              "score": 0.0152,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 6,
+              "bm25_score": 9.2385
+            },
+            {
+              "rank": 18,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p009:c001",
+              "score": 0.0149,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 7,
+              "bm25_score": 9.0815
+            },
+            {
+              "rank": 19,
+              "chunk_id": "cs336_lecture_07_parallelism_basics:p014:c001",
+              "score": 0.0145,
+              "vector_rank": 9,
+              "vector_score": 0.5211,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 20,
+              "chunk_id": "cs336_lecture_09_scaling_laws_basics:p006:c001",
+              "score": 0.0143,
+              "vector_rank": 10,
+              "vector_score": 0.5175,
+              "bm25_rank": null,
+              "bm25_score": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q007",
+      "question": "word2vec 的 CBOW 和 Skip-gram 在预测目标和训练方式上有什么区别？",
+      "type": "answerable",
+      "gold_chunk_ids": [
+        "d2l_word2vec:s004:c001",
+        "d2l_word2vec:s006:c001",
+        "d2l_word2vec:s008:c001"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 23.6,
+          "at_5": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 0.5
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5
+          },
+          "gold_ranks": {
+            "d2l_word2vec:s004:c001": 8,
+            "d2l_word2vec:s006:c001": 2,
+            "d2l_word2vec:s008:c001": 3
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_word2vec:s003:c001",
+              "score": 0.6796
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_word2vec:s006:c001",
+              "score": 0.6547
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_word2vec:s008:c001",
+              "score": 0.5835
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_word2vec:s006:c003",
+              "score": 0.5633
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_word2vec:s009:c001",
+              "score": 0.5628
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_word2vec:s007:c001",
+              "score": 0.5616
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_word2vec:s003:c002",
+              "score": 0.5581
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_word2vec:s004:c001",
+              "score": 0.5419
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_word2vec:s005:c001",
+              "score": 0.54
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_word2vec:s004:c002",
+              "score": 0.5328
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_word2vec:s005:c002",
+              "score": 0.5301
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_word2vec:s006:c002",
+              "score": 0.5007
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s007:c013",
+              "score": 0.4987
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_word2vec:s005:c004",
+              "score": 0.4978
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_word2vec:s007:c002",
+              "score": 0.4951
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_word2vec:s004:c004",
+              "score": 0.4925
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_word2vec:s004:c003",
+              "score": 0.4914
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_transformer:s007:c026",
+              "score": 0.4886
+            },
+            {
+              "rank": 19,
+              "chunk_id": "cs336_lecture_04_moes:p014:c001",
+              "score": 0.4855
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_bert:s002:c001",
+              "score": 0.4851
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 2.3,
+          "at_5": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 0.3333
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 0.3333
+          },
+          "gold_ranks": {
+            "d2l_word2vec:s004:c001": 5,
+            "d2l_word2vec:s006:c001": 3,
+            "d2l_word2vec:s008:c001": 4
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_word2vec:s003:c001",
+              "score": 24.7437
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_word2vec:s009:c001",
+              "score": 21.312
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_word2vec:s006:c001",
+              "score": 19.7813
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_word2vec:s008:c001",
+              "score": 19.5251
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_word2vec:s004:c001",
+              "score": 17.8651
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_word2vec:s004:c002",
+              "score": 16.1958
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_word2vec:s003:c002",
+              "score": 15.4834
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_word2vec:s006:c002",
+              "score": 14.602
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_word2vec:s006:c003",
+              "score": 12.7214
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_word2vec:s007:c002",
+              "score": 11.8312
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_word2vec:s004:c004",
+              "score": 11.426
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_word2vec:s005:c004",
+              "score": 10.7973
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_word2vec:s005:c001",
+              "score": 9.2238
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_word2vec:s005:c002",
+              "score": 8.9147
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_word2vec:s007:c001",
+              "score": 8.8097
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_word2vec:s005:c003",
+              "score": 7.826
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_word2vec:s001:c001",
+              "score": 6.6267
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_bert:s002:c001",
+              "score": 5.731
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_word2vec:s004:c003",
+              "score": 5.1735
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_bert:s010:c001",
+              "score": 4.0384
+            }
+          ]
+        },
+        "hybrid": {
+          "latency_ms": 25.9,
+          "at_5": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 0.5
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5
+          },
+          "gold_ranks": {
+            "d2l_word2vec:s004:c001": 6,
+            "d2l_word2vec:s006:c001": 2,
+            "d2l_word2vec:s008:c001": 4
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_word2vec:s003:c001",
+              "score": 0.0328,
+              "vector_rank": 1,
+              "vector_score": 0.6796,
+              "bm25_rank": 1,
+              "bm25_score": 24.7437
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_word2vec:s006:c001",
+              "score": 0.032,
+              "vector_rank": 2,
+              "vector_score": 0.6547,
+              "bm25_rank": 3,
+              "bm25_score": 19.7813
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_word2vec:s009:c001",
+              "score": 0.0315,
+              "vector_rank": 5,
+              "vector_score": 0.5628,
+              "bm25_rank": 2,
+              "bm25_score": 21.312
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_word2vec:s008:c001",
+              "score": 0.0315,
+              "vector_rank": 3,
+              "vector_score": 0.5835,
+              "bm25_rank": 4,
+              "bm25_score": 19.5251
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_word2vec:s006:c003",
+              "score": 0.0301,
+              "vector_rank": 4,
+              "vector_score": 0.5633,
+              "bm25_rank": 9,
+              "bm25_score": 12.7214
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_word2vec:s004:c001",
+              "score": 0.0301,
+              "vector_rank": 8,
+              "vector_score": 0.5419,
+              "bm25_rank": 5,
+              "bm25_score": 17.8651
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_word2vec:s003:c002",
+              "score": 0.0299,
+              "vector_rank": 7,
+              "vector_score": 0.5581,
+              "bm25_rank": 7,
+              "bm25_score": 15.4834
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_word2vec:s004:c002",
+              "score": 0.0294,
+              "vector_rank": 10,
+              "vector_score": 0.5328,
+              "bm25_rank": 6,
+              "bm25_score": 16.1958
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_word2vec:s006:c002",
+              "score": 0.0286,
+              "vector_rank": 12,
+              "vector_score": 0.5007,
+              "bm25_rank": 8,
+              "bm25_score": 14.602
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_word2vec:s007:c001",
+              "score": 0.0285,
+              "vector_rank": 6,
+              "vector_score": 0.5616,
+              "bm25_rank": 15,
+              "bm25_score": 8.8097
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_word2vec:s005:c001",
+              "score": 0.0282,
+              "vector_rank": 9,
+              "vector_score": 0.54,
+              "bm25_rank": 13,
+              "bm25_score": 9.2238
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_word2vec:s007:c002",
+              "score": 0.0276,
+              "vector_rank": 15,
+              "vector_score": 0.4951,
+              "bm25_rank": 10,
+              "bm25_score": 11.8312
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_word2vec:s005:c002",
+              "score": 0.0276,
+              "vector_rank": 11,
+              "vector_score": 0.5301,
+              "bm25_rank": 14,
+              "bm25_score": 8.9147
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_word2vec:s005:c004",
+              "score": 0.0274,
+              "vector_rank": 14,
+              "vector_score": 0.4978,
+              "bm25_rank": 12,
+              "bm25_score": 10.7973
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_word2vec:s004:c004",
+              "score": 0.0272,
+              "vector_rank": 16,
+              "vector_score": 0.4925,
+              "bm25_rank": 11,
+              "bm25_score": 11.426
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_word2vec:s004:c003",
+              "score": 0.0256,
+              "vector_rank": 17,
+              "vector_score": 0.4914,
+              "bm25_rank": 19,
+              "bm25_score": 5.1735
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_bert:s002:c001",
+              "score": 0.0253,
+              "vector_rank": 20,
+              "vector_score": 0.4851,
+              "bm25_rank": 18,
+              "bm25_score": 5.731
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_transformer:s007:c013",
+              "score": 0.0137,
+              "vector_rank": 13,
+              "vector_score": 0.4987,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_word2vec:s005:c003",
+              "score": 0.0132,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 16,
+              "bm25_score": 7.826
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_word2vec:s001:c001",
+              "score": 0.013,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 17,
+              "bm25_score": 6.6267
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q010",
+      "question": "Transformer 里多头注意力的 h 个头之间是怎么并行计算的？输出如何合并？",
+      "type": "multi_hop",
+      "gold_chunk_ids": [
+        "d2l_multihead_attention:s003:c001",
+        "d2l_multihead_attention:s003:c002",
+        "d2l_multihead_attention:s004:c001"
+      ],
+      "methods": {
+        "vector": {
+          "latency_ms": 24.0,
+          "at_5": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "d2l_multihead_attention:s003:c001": 17,
+            "d2l_multihead_attention:s003:c002": 1,
+            "d2l_multihead_attention:s004:c001": 5
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_multihead_attention:s003:c002",
+              "score": 0.608
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_multihead_attention:s002:c002",
+              "score": 0.6039
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_transformer:s006:c002",
+              "score": 0.6019
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_multihead_attention:s004:c013",
+              "score": 0.5989
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_multihead_attention:s004:c001",
+              "score": 0.5938
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_multihead_attention:s004:c011",
+              "score": 0.5938
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_multihead_attention:s004:c015",
+              "score": 0.5909
+            },
+            {
+              "rank": 8,
+              "chunk_id": "d2l_multihead_attention:s004:c012",
+              "score": 0.5882
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_transformer:s006:c004",
+              "score": 0.5878
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_transformer:s006:c005",
+              "score": 0.5815
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_transformer:s003:c002",
+              "score": 0.5797
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_multihead_attention:s004:c016",
+              "score": 0.5757
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_transformer:s007:c006",
+              "score": 0.5726
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_transformer:s007:c005",
+              "score": 0.5723
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_transformer:s006:c010",
+              "score": 0.5709
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_attention_scoring_functions:s009:c001",
+              "score": 0.5706
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 0.57
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_multihead_attention:s005:c001",
+              "score": 0.5699
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_multihead_attention:s002:c001",
+              "score": 0.5689
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_multihead_attention:s004:c014",
+              "score": 0.5688
+            }
+          ]
+        },
+        "bm25": {
+          "latency_ms": 2.4,
+          "at_5": {
+            "matched": 2,
+            "recall": 0.6667,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "d2l_multihead_attention:s003:c001": 13,
+            "d2l_multihead_attention:s003:c002": 1,
+            "d2l_multihead_attention:s004:c001": 2
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_multihead_attention:s003:c002",
+              "score": 6.9
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_multihead_attention:s004:c001",
+              "score": 6.2559
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_calculus:s003:c004",
+              "score": 6.2321
+            },
+            {
+              "rank": 4,
+              "chunk_id": "cs336_lecture_05_gpus:p001:c001",
+              "score": 6.1539
+            },
+            {
+              "rank": 5,
+              "chunk_id": "cs336_lecture_07_parallelism_basics:p001:c001",
+              "score": 5.8785
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_calculus:s003:c001",
+              "score": 5.8755
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_calculus:s003:c003",
+              "score": 5.8105
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_04_moes:p001:c001",
+              "score": 5.7247
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_multihead_attention:s002:c001",
+              "score": 5.364
+            },
+            {
+              "rank": 10,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c002",
+              "score": 5.2778
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_calculus:s005:c001",
+              "score": 4.9465
+            },
+            {
+              "rank": 12,
+              "chunk_id": "cs336_lecture_03_architecture:p001:c001",
+              "score": 4.8036
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 4.7902
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_transformer:s003:c001",
+              "score": 4.7841
+            },
+            {
+              "rank": 15,
+              "chunk_id": "d2l_multihead_attention:s002:c002",
+              "score": 4.4448
+            },
+            {
+              "rank": 16,
+              "chunk_id": "cs336_lecture_03_architecture:p027:c001",
+              "score": 4.4303
+            },
+            {
+              "rank": 17,
+              "chunk_id": "cs336_lecture_03_architecture:p004:c001",
+              "score": 4.3619
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_calculus:s003:c002",
+              "score": 4.3563
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_transformer:s009:c001",
+              "score": 4.1077
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_transformer:s008:c001",
+              "score": 3.8039
+            }
+          ]
+        },
+        "hybrid": {
+          "latency_ms": 26.4,
+          "at_5": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "at_20": {
+            "matched": 3,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0
+          },
+          "gold_ranks": {
+            "d2l_multihead_attention:s003:c001": 5,
+            "d2l_multihead_attention:s003:c002": 1,
+            "d2l_multihead_attention:s004:c001": 2
+          },
+          "top_20": [
+            {
+              "rank": 1,
+              "chunk_id": "d2l_multihead_attention:s003:c002",
+              "score": 0.0328,
+              "vector_rank": 1,
+              "vector_score": 0.608,
+              "bm25_rank": 1,
+              "bm25_score": 6.9
+            },
+            {
+              "rank": 2,
+              "chunk_id": "d2l_multihead_attention:s004:c001",
+              "score": 0.0315,
+              "vector_rank": 5,
+              "vector_score": 0.5938,
+              "bm25_rank": 2,
+              "bm25_score": 6.2559
+            },
+            {
+              "rank": 3,
+              "chunk_id": "d2l_multihead_attention:s002:c002",
+              "score": 0.0295,
+              "vector_rank": 2,
+              "vector_score": 0.6039,
+              "bm25_rank": 15,
+              "bm25_score": 4.4448
+            },
+            {
+              "rank": 4,
+              "chunk_id": "d2l_multihead_attention:s002:c001",
+              "score": 0.0272,
+              "vector_rank": 19,
+              "vector_score": 0.5689,
+              "bm25_rank": 9,
+              "bm25_score": 5.364
+            },
+            {
+              "rank": 5,
+              "chunk_id": "d2l_multihead_attention:s003:c001",
+              "score": 0.0267,
+              "vector_rank": 17,
+              "vector_score": 0.57,
+              "bm25_rank": 13,
+              "bm25_score": 4.7902
+            },
+            {
+              "rank": 6,
+              "chunk_id": "d2l_calculus:s003:c004",
+              "score": 0.0159,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 3,
+              "bm25_score": 6.2321
+            },
+            {
+              "rank": 7,
+              "chunk_id": "d2l_transformer:s006:c002",
+              "score": 0.0159,
+              "vector_rank": 3,
+              "vector_score": 0.6019,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 8,
+              "chunk_id": "cs336_lecture_05_gpus:p001:c001",
+              "score": 0.0156,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 4,
+              "bm25_score": 6.1539
+            },
+            {
+              "rank": 9,
+              "chunk_id": "d2l_multihead_attention:s004:c013",
+              "score": 0.0156,
+              "vector_rank": 4,
+              "vector_score": 0.5989,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 10,
+              "chunk_id": "cs336_lecture_07_parallelism_basics:p001:c001",
+              "score": 0.0154,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 5,
+              "bm25_score": 5.8785
+            },
+            {
+              "rank": 11,
+              "chunk_id": "d2l_calculus:s003:c001",
+              "score": 0.0152,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 6,
+              "bm25_score": 5.8755
+            },
+            {
+              "rank": 12,
+              "chunk_id": "d2l_multihead_attention:s004:c011",
+              "score": 0.0152,
+              "vector_rank": 6,
+              "vector_score": 0.5938,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 13,
+              "chunk_id": "d2l_calculus:s003:c003",
+              "score": 0.0149,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 7,
+              "bm25_score": 5.8105
+            },
+            {
+              "rank": 14,
+              "chunk_id": "d2l_multihead_attention:s004:c015",
+              "score": 0.0149,
+              "vector_rank": 7,
+              "vector_score": 0.5909,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 15,
+              "chunk_id": "cs336_lecture_04_moes:p001:c001",
+              "score": 0.0147,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 8,
+              "bm25_score": 5.7247
+            },
+            {
+              "rank": 16,
+              "chunk_id": "d2l_multihead_attention:s004:c012",
+              "score": 0.0147,
+              "vector_rank": 8,
+              "vector_score": 0.5882,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 17,
+              "chunk_id": "d2l_transformer:s006:c004",
+              "score": 0.0145,
+              "vector_rank": 9,
+              "vector_score": 0.5878,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 18,
+              "chunk_id": "d2l_attention_scoring_functions:s008:c002",
+              "score": 0.0143,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 10,
+              "bm25_score": 5.2778
+            },
+            {
+              "rank": 19,
+              "chunk_id": "d2l_transformer:s006:c005",
+              "score": 0.0143,
+              "vector_rank": 10,
+              "vector_score": 0.5815,
+              "bm25_rank": null,
+              "bm25_score": null
+            },
+            {
+              "rank": 20,
+              "chunk_id": "d2l_calculus:s005:c001",
+              "score": 0.0141,
+              "vector_rank": null,
+              "vector_score": null,
+              "bm25_rank": 11,
+              "bm25_score": 4.9465
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
